@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>GOK_SENSORLAB banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* README banner'ı: 1280×440 CSS px, 2x ölçekle 2560×880 PNG olarak çizilir (tools/make_readme_media.py). */
+  :root { --bg: #101011; --accent: #4cc3d9; --ch1: #f5c542; --text: #e9e9eb; --text2: #b0b0b5; --line: #2e2e31; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 440px; background: var(--bg); overflow: hidden; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 32px 32px;
+          mask-image: linear-gradient(90deg, transparent 35%, #000 75%); -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 75%); }
+  .glow { position: absolute; left: 470px; bottom: 70px; width: 420px; height: 2px; background: linear-gradient(90deg, transparent, #f5c54255, #4cc3d955, transparent); }
+  .txt { position: absolute; left: 64px; top: 46px; width: 620px; }
+  .kick { font: 600 15px "IBM Plex Mono", monospace; color: var(--accent); letter-spacing: 3px; }
+  h1 { font-size: 68px; line-height: .98; font-weight: 700; color: var(--text); margin: 16px 0 18px; letter-spacing: -1.5px; }
+  h1 .a { color: var(--accent); } h1 .b { color: var(--ch1); }
+  p { font-size: 18px; line-height: 1.45; color: var(--text2); max-width: 450px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; max-width: 560px; }
+  .pills span { font: 500 14px "IBM Plex Mono", monospace; color: var(--text); border: 1px solid #3a3a3e; background: #18181a; border-radius: 5px; padding: 6px 11px; }
+  .pills span.hl { color: var(--ch1); border-color: #6a5520; }
+  .shot { position: absolute; right: 22px; top: 28px; width: 560px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); opacity: .55;
+          box-shadow: 0 20px 60px #000a; }
+  .shot img { width: 100%; display: block; }
+  .scope { position: absolute; right: 250px; top: 168px; width: 420px; border-radius: 8px; overflow: hidden; border: 1px solid #3d3d42;
+           box-shadow: 0 24px 70px #000c, 0 0 0 4px #1b1b1e; background: #050506; }
+  .scope img { width: 100%; display: block; }
+  .board { position: absolute; right: 24px; top: 196px; width: 300px; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 70px #000c; border: 1px solid #3d3d42; }
+  .board img { width: 100%; display: block; }
+  .tag { position: absolute; font: 600 11px "IBM Plex Mono", monospace; color: #000; background: var(--ch1); padding: 3px 7px; border-radius: 3px; }
+</style></head>
+<body>
+  <div class="grid"></div><div class="glow"></div>
+  <div class="txt">
+    <div class="kick">SENSOR OSCILLOSCOPE &amp; DATALOGGER</div>
+    <h1>GOK<br><span class="a">SENSOR</span><span class="b">LAB</span></h1>
+    <p>ESP32 tabanlı sensör osiloskobu: kendi KiCad kartım, firmware ve ölçüm yazılımı.</p>
+    <div class="pills"><span>Python · FastAPI</span><span>ESP32 · Arduino · Pico</span><span>KiCad 10</span><span>ADS1115 · OPA2197</span><span class="hl">5 kS/s piezo</span><span>GSL1 protokolü</span></div>
+  </div>
+  <div class="shot"><img src="../screenshots/multimeter.png" alt=""></div>
+  <div class="scope"><img src="scope_crop.png" alt=""></div>
+  <div class="board"><img src="../../hardware/gok_daq_esp32/images/3d_iso.png" alt=""></div>
+</body></html>

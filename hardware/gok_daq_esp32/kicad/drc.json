@@ -1,0 +1,476 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T17:41:51",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-EN-Pad2)) yoksun",
+            "items": [
+                {
+                    "description": "2'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 71.54
+                    },
+                    "uuid": "1497ad1a-651d-4b97-8777-33e0287e9119"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO36-Pad3)) yoksun",
+            "items": [
+                {
+                    "description": "3'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 74.08
+                    },
+                    "uuid": "292c3b69-b814-43f8-a1da-c2f171c5bb17"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO39-Pad4)) yoksun",
+            "items": [
+                {
+                    "description": "4'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 76.62
+                    },
+                    "uuid": "ad1b2654-8058-48a3-83a2-3001e2fd12df"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO32-Pad7)) yoksun",
+            "items": [
+                {
+                    "description": "7'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 84.24
+                    },
+                    "uuid": "39d41a09-da66-4082-b6ac-a4d729b3eee9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO33-Pad8)) yoksun",
+            "items": [
+                {
+                    "description": "8'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 86.78
+                    },
+                    "uuid": "a538f70b-d092-4bc7-96d3-fc7e564926f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO25-Pad9)) yoksun",
+            "items": [
+                {
+                    "description": "9'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 89.32
+                    },
+                    "uuid": "4637285a-e2f2-40b1-90e4-8b4dd4985b2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO26-Pad10)) yoksun",
+            "items": [
+                {
+                    "description": "10'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 91.86
+                    },
+                    "uuid": "a012f686-0620-416c-aaed-de8149197f0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO14-Pad12)) yoksun",
+            "items": [
+                {
+                    "description": "12'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 96.94
+                    },
+                    "uuid": "c34454fd-ae80-4c89-94d7-d98d33f19a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO12-Pad13)) yoksun",
+            "items": [
+                {
+                    "description": "13'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 99.48
+                    },
+                    "uuid": "50d56564-9833-43a2-9d13-2030ef0c315f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO13-Pad15)) yoksun",
+            "items": [
+                {
+                    "description": "15'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 104.56
+                    },
+                    "uuid": "33fd5c78-cd4e-43e5-8edd-65557a5b106f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-SD2-Pad16)) yoksun",
+            "items": [
+                {
+                    "description": "16'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 107.1
+                    },
+                    "uuid": "77dd362b-86d9-4fe5-a76f-b132775d8f8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-SD3-Pad17)) yoksun",
+            "items": [
+                {
+                    "description": "17'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 109.64
+                    },
+                    "uuid": "a34c1b81-0a6e-4e0a-842f-b929ed287c20"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-CMD-Pad18)) yoksun",
+            "items": [
+                {
+                    "description": "18'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 112.18
+                    },
+                    "uuid": "32585042-200c-4664-9efd-4e261fd7ceb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-5V-Pad19)) yoksun",
+            "items": [
+                {
+                    "description": "19'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 114.72
+                    },
+                    "uuid": "62daaceb-e668-4739-927c-cbb4d98f6c99"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-TXD0-Pad23)) yoksun",
+            "items": [
+                {
+                    "description": "23'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 76.62
+                    },
+                    "uuid": "e52cfdd4-108d-407f-aef5-0450ca9d075a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-RXD0-Pad24)) yoksun",
+            "items": [
+                {
+                    "description": "24'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 79.16
+                    },
+                    "uuid": "41405a1f-8513-43f2-a908-1a045e853cc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO17-Pad30)) yoksun",
+            "items": [
+                {
+                    "description": "30'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 94.4
+                    },
+                    "uuid": "8d4987b4-4cc0-4913-8c78-64715bd2cbe0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO16-Pad31)) yoksun",
+            "items": [
+                {
+                    "description": "31'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 96.94
+                    },
+                    "uuid": "035962e3-462e-4bca-a86a-45b04532df36"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO0-Pad33)) yoksun",
+            "items": [
+                {
+                    "description": "33'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 102.02
+                    },
+                    "uuid": "a23cd27e-440d-4421-8d27-a4e8049cc388"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-IO15-Pad35)) yoksun",
+            "items": [
+                {
+                    "description": "35'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 107.1
+                    },
+                    "uuid": "a2d688c1-7cbb-4995-aff7-6bdf0a9c474d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-SD1-Pad36)) yoksun",
+            "items": [
+                {
+                    "description": "36'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 109.64
+                    },
+                    "uuid": "32798104-84b1-43bb-b319-42c9c24f81c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-SD0-Pad37)) yoksun",
+            "items": [
+                {
+                    "description": "37'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 112.18
+                    },
+                    "uuid": "f842acf4-ecf0-4abe-9824-309cfb5b0ecb"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Ped, şematik tarafından verilen ağdan (unconnected-(U1-CLK-Pad38)) yoksun",
+            "items": [
+                {
+                    "description": "38'in Delik İçi Kaplamalı Geçit pedi [<no net>] U1",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 114.72
+                    },
+                    "uuid": "38f9e9bc-a232-4b8c-8f41-44641fae4611"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "gok_daq_esp32.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Dikdörtgen Edge.Cuts üzerinde",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 60.0
+                    },
+                    "uuid": "86251585-85fe-4131-9320-1585324d5d4e"
+                },
+                {
+                    "description": "GOK SENSORLAB üzerinde Baskı Devre metni 'B.Silkscreen'",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 92.0
+                    },
+                    "uuid": "1ac82344-27c1-4357-8afd-d0e2a1ac52c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Dikdörtgen Edge.Cuts üzerinde",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 60.0
+                    },
+                    "uuid": "86251585-85fe-4131-9320-1585324d5d4e"
+                },
+                {
+                    "description": "J1 referans alanı",
+                    "pos": {
+                        "x": 105.54,
+                        "y": 59.68
+                    },
+                    "uuid": "f3930f3e-0333-40b2-8826-407beb7ba06f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "C4 referans alanı",
+                    "pos": {
+                        "x": 122.0,
+                        "y": 92.32
+                    },
+                    "uuid": "32b1af2e-421c-431f-9a06-e71f226a7079"
+                },
+                {
+                    "description": "Bölüm'si R3'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 121.772936,
+                        "y": 91.735
+                    },
+                    "uuid": "60bab419-26c0-4dd6-be01-a6a7e88f9ea9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Bölüm'si U1'in F.Silkscreen üzerinde",
+                    "pos": {
+                        "x": 171.3,
+                        "y": 116.7
+                    },
+                    "uuid": "811b02ed-b8c2-44a5-876e-8a4d75c34a2c"
+                },
+                {
+                    "description": "1'in Delik İçi Kaplamalı Geçit pedi [NTC_NODE] J3",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 116.0
+                    },
+                    "uuid": "6561d854-14bd-4728-910a-b0da28816b18"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

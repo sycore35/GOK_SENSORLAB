@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOK_SENSORLAB — Sensör osiloskobu ve datalogger</title>
+    <script>try { var t = localStorage.getItem("gok-theme"); if (!t) t = "dark"; document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/gok.css">
+    <link rel="stylesheet" href="/css/suite.css">
+    <link rel="stylesheet" href="/css/scope.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
+
+    <!-- Simgeler (Lucide tarzı, satır içi) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+        <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+        <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 18a10 10 0 1 1 17.4 0"/></symbol>
+        <symbol id="i-scope" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M6 13l3-4 3 5 3-6 3 4M8 21h8"/></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-8M19 20V7"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M9 9l2 2M12 6l2 2M6 12l2 2"/></symbol>
+        <symbol id="i-coil" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+        <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+        <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.6 6.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.4 4.7L20 16M20 20v-4h-4"/></symbol>
+    </defs></svg>
+
+    <!-- ===================================================== üst şerit -->
+    <header class="topbar">
+        <button class="icon-btn" id="nav-toggle" aria-label="Menüyü aç veya kapat" aria-controls="sidebar" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">GÖK</div>
+            <div class="brand-name">GOK_SENSORLAB<small>Sensör osiloskobu · datalogger</small></div>
+        </div>
+        <div class="status-strip" role="status" aria-live="off">
+            <span class="stat hide-s" title="Veri kaynağı durumu"><span class="led" id="sim-led"></span><b id="sim-text">Kaynak yok</b></span>
+            <span class="stat hide-xs" title="Tarayıcı ile sunucu arasındaki canlı akış"><span class="led" id="ws-status-led"></span><span id="ws-status-text">Bağlanılıyor</span></span>
+            <span class="stat hide-xs" title="CSV kaydı"><span class="led" id="header-record-led"></span><span id="header-record-text">Kayıt yok</span></span>
+            <span class="stat hide-s" title="Kayıt süresi"><span class="num" id="session-duration">00:00</span></span>
+            <span class="stat hide-s"><span class="num" id="header-clock">--:--:--</span></span>
+            <div class="lang-seg" role="group" aria-label="Dil / Language" data-no-i18n><button type="button" data-lang-btn="tr" aria-pressed="true">TR</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div>
+            <button class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Açık ve koyu tema arasında geçiş yap" title="Tema"><svg class="ic sun"><use href="#i-sun"/></svg><svg class="ic moon"><use href="#i-moon"/></svg></button>
+        </div>
+    </header>
+
+    <div class="shell">
+        <!-- ================================================= gezinme -->
+        <nav class="sidebar" id="sidebar" aria-label="Ana gezinme">
+            <div class="nav-group"><h2>Ölçüm</h2>
+                <a class="nav-item" href="#/scope" data-route="scope"><svg class="ic"><use href="#i-scope"/></svg>Osiloskop</a>
+                <a class="nav-item" href="#/multimetre" data-route="multimetre"><svg class="ic"><use href="#i-gauge"/></svg>Multimetre</a>
+                <a class="nav-item" href="#/fft" data-route="fft"><svg class="ic"><use href="#i-bars"/></svg>FFT spektrum</a>
+            </div>
+            <div class="nav-group"><h2>Kayıt</h2>
+                <a class="nav-item" href="#/kayit" data-route="kayit"><svg class="ic"><use href="#i-rec"/></svg>Datalogger</a>
+                <a class="nav-item" href="#/kalibrasyon" data-route="kalibrasyon"><svg class="ic"><use href="#i-ruler"/></svg>Kalibrasyon</a>
+            </div>
+            <div class="nav-group"><h2>Cihaz</h2>
+                <a class="nav-item" href="#/kaynak" data-route="kaynak"><svg class="ic"><use href="#i-link"/></svg>Bağlantı</a>
+                <a class="nav-item" href="#/donanim-kod" data-route="donanim-kod"><svg class="ic"><use href="#i-cpu"/></svg>Donanım &amp; Kodlar</a>
+            </div>
+            <details class="nav-adv" id="nav-adv">
+                <summary><svg class="ic"><use href="#i-grid"/></svg>Gelişmiş analiz <span class="nc-count">70</span></summary>
+                <div class="nav-search"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><input id="nav-filter" type="search" placeholder="Modül ara (ad veya no)" aria-label="Modül ara"></div>
+                <div id="suite-nav"><p class="nav-loading">Modül kataloğu yükleniyor…</p></div>
+                <div class="nav-group sys"><h2>Sistem</h2>
+                    <a class="nav-item" href="#/dogrulama" data-route="dogrulama"><svg class="ic"><use href="#i-check"/></svg>Platform doğrulama</a>
+                    <a class="nav-item" href="#/gunlukler" data-route="gunlukler"><svg class="ic"><use href="#i-file"/></svg>Günlükler</a>
+                    <a class="nav-item" href="#/ayarlar" data-route="ayarlar"><svg class="ic"><use href="#i-sliders"/></svg>Ayarlar</a>
+                </div>
+            </details>
+        </nav>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="main">
+            <!-- ============================================= edinim çubuğu -->
+            <div class="toolbar" role="toolbar" aria-label="Edinim denetimi">
+                <button class="btn primary" id="btn-start-stream" hidden title="Ölçümü başlat"><svg class="ic"><use href="#i-play"/></svg><span class="lbl">Başlat</span></button>
+                <button class="btn" id="btn-stop-stream" hidden title="Ölçümü durdur"><svg class="ic"><use href="#i-stop"/></svg><span class="lbl">Durdur</span></button>
+                <button class="btn rec" id="btn-record" hidden title="CSV kaydı başlat"><svg class="ic"><use href="#i-rec"/></svg><span class="lbl">Kayıt</span></button>
+                <button class="btn" id="btn-trigger-arm" hidden title="Osiloskop tetikleyicisini silahla"><svg class="ic"><use href="#i-zap"/></svg><span class="lbl">Tetik</span></button>
+                <span class="sep"></span>
+                <button class="btn" id="btn-zero-tare" hidden title="Mevcut manyetik alanı ve ofseti sıfır kabul eder"><svg class="ic"><use href="#i-target"/></svg><span class="lbl">Sıfırla</span></button>
+                <span class="sep"></span>
+                <a class="btn src-btn warn" id="btn-source" href="#/kaynak" title="Veri kaynağı / sensör bağlantısı"><svg class="ic"><use href="#i-link"/></svg><span class="lbl">Kaynak bağlı değil</span></a>
+                <button class="btn" id="btn-virtual" type="button" aria-pressed="false" title="Test için sanal sensör düzeneğini başlat / durdur"><svg class="ic"><use href="#i-zap"/></svg><span class="lbl">Sanal sensör</span></button>
+                <span class="spacer"></span>
+                <span class="acq-state" id="acq-state" hidden><span class="led" id="acq-led"></span><span class="txt" id="acq-text">Hazırlanıyor</span></span>
+                <details class="menu" id="sim-menu" hidden>
+                    <summary class="btn" title="Sanal olaylar"><svg class="ic"><use href="#i-more"/></svg><span class="lbl">Sanal olay</span></summary>
+                    <div class="pop">
+                        <button id="btn-trigger-shock" type="button"><svg class="ic"><use href="#i-zap"/></svg>Mekanik darbe (piezo)</button>
+                        <button id="btn-trigger-magnet" type="button"><svg class="ic"><use href="#i-zap"/></svg>Mıknatıs darbesi (Hall)</button>
+                        <button id="scope-impact" type="button" title="Lab motorunda vuruş: piezo sönümlü salınım ve Hall darbesi"><svg class="ic"><use href="#i-zap"/></svg>Makine darbesi (tüm sensörler)</button>
+                    </div>
+                </details>
+            </div>
+
+            <main class="content" id="main-content">
+
+            <!-- ============================================ OSİLOSKOP -->
+            <section class="page-view" id="view-scope" data-route="scope" aria-labelledby="h-scope">
+                <div class="page-head">
+                    <div><h1 id="h-scope">Osiloskop</h1><p>4 kanal, tetikli dijital osiloskop. Kısayollar: Boşluk = RUN/STOP, A = AUTO SET, ← → = zaman/bölme. İmleçleri ekranda sürükleyin.</p></div>
+                </div>
+                <div class="scope-layout">
+                    <div class="scope-main">
+                        <div class="scope-screen"><canvas id="scope-cv" role="img" aria-label="Osiloskop ekranı"></canvas></div>
+                        <div class="scope-cur mono" id="scope-cur" aria-live="polite"></div>
+                        <div class="scope-meas" id="scope-meas"></div>
+                    </div>
+                    <aside class="scope-panel" id="scope-panel" aria-label="Osiloskop denetimleri"></aside>
+                </div>
+            </section>
+
+            <!-- ============================================ MULTİMETRE -->
+            <section class="page-view" id="view-multimetre" data-route="multimetre" aria-labelledby="h-mm">
+                <div class="page-head"><div><h1 id="h-mm">Multimetre</h1><p>Her sensör kanalı için büyük rakamlı gösterge: DC ortalama, RMS, tepe-tepe, frekans; min / maks / ortalama ve kısa trend.</p></div></div>
+                <div id="meter-body"></div>
+            </section>
+
+            <!-- ============================================ FFT -->
+            <section class="page-view" id="view-fft" data-route="fft" aria-labelledby="h-fft">
+                <div class="page-head"><div><h1 id="h-fft">FFT spektrum</h1><p>Pencereli FFT: baskın frekans, harmonikler, THD, gürültü tabanı; ortalama ve tepe tutma.</p></div></div>
+                <div id="fft-body"></div>
+            </section>
+
+            <!-- ============================================ DATALOGGER -->
+            <section class="page-view" id="view-kayit" data-route="kayit" aria-labelledby="h-log">
+                <div class="page-head"><div><h1 id="h-log">Datalogger</h1><p>Süre sınırı olmadan kanal başına CSV kaydı, uzun süreli kayıt için aralık ortalaması, ZIP indirme ve SD karttan içe aktarma.</p></div></div>
+                <div id="log-body"></div>
+            </section>
+
+            <!-- ============================================ DONANIM & KODLAR -->
+            <section class="page-view" id="view-donanim-kod" data-route="donanim-kod" aria-labelledby="h-hw">
+                <div class="page-head"><div><h1 id="h-hw">Donanım &amp; Kodlar</h1><p>Kendi tasarladığımız ESP32 sensör DAQ kartı (KiCad) ve kartların firmware kodları.</p></div></div>
+                <div id="hw-body"></div>
+            </section>
+
+            <!-- ============================================ VERİ KAYNAĞI / SENSÖR BAĞLANTISI -->
+            <section class="page-view" id="view-kaynak" data-route="kaynak" aria-labelledby="h-src">
+                <div class="page-head">
+                    <div><h1 id="h-src">Bağlantı</h1><p>Sensör verisinin nereden geleceğini seçin: USB-seri mikrodenetleyici, datalogger, Modbus RTU, ağ akışı veya NI-DAQ. Sanal sensör yalnız test içindir ve kendiliğinden açılmaz.</p></div>
+                </div>
+                <div id="src-body"><p class="muted">Yükleniyor…</p></div>
+            </section>
+
+            <!-- ============================================ GENEL MODÜL SAYFASI (70 modül) -->
+            <section class="page-view" id="view-module" data-route="m" aria-labelledby="h-mod">
+                <div class="page-head">
+                    <div><div class="mod-crumb" id="mod-crumb"></div><h1 id="h-mod">Modül</h1><p id="mod-summary"></p></div>
+                    <div class="actions" id="mod-actions"></div>
+                </div>
+                <div class="mod-tabs" id="mod-tabs" role="tablist" aria-label="Modül araçları"></div>
+                <div id="mod-body"></div>
+                <details class="panel mod-features" id="mod-features"><summary><h2>Özellik kapsamı</h2><span id="mod-feat-sum" class="sub"></span></summary><ul id="mod-feat-list"></ul></details>
+            </section>
+
+            <!-- ============================================ PLATFORM DOĞRULAMA -->
+            <section class="page-view" id="view-verify" data-route="dogrulama" aria-labelledby="h-ver">
+                <div class="page-head">
+                    <div><h1 id="h-ver">Platform doğrulama</h1><p>Modül sayısı, menü kategorileri, menü erişimi, özellik kapsamı ve her aracın varsayılan parametrelerle çalıştırılması.</p></div>
+                    <div class="actions"><button class="btn primary" id="ver-run" type="button"><svg class="ic"><use href="#i-play"/></svg>Tüm araçları çalıştır</button></div>
+                </div>
+                <div id="ver-body"><p class="muted">Yükleniyor…</p></div>
+            </section>
+
+            <!-- ============================================ CANLI ÖLÇÜM -->
+            <section class="page-view" id="view-canli" data-route="canli" aria-labelledby="h-canli">
+                <div class="page-head">
+                    <div><h1 id="h-canli">Canlı ölçüm</h1><p>Hall ve piezo kanallarının anlık değerleri. Kayıt ve sıfırlama bu ekrandaki akışa uygulanır.</p></div>
+                    <div class="actions"><span class="chip warn plain" id="hall-source-badge">Sanal veri</span></div>
+                </div>
+
+                <div class="readouts" aria-label="Anlık ölçüm değerleri">
+                    <div class="readout">
+                        <div class="ro-label"><span class="sw" style="--c:var(--ch1)"></span>Manyetik alan</div>
+                        <div class="ro-value"><span class="num" id="kpi-hall-gauss">—</span><span class="unit">G</span></div>
+                        <div class="ro-sub"><span>Akı yoğunluğu</span><span><b id="kpi-hall-mt">—</b> mT</span></div>
+                    </div>
+                    <div class="readout">
+                        <div class="ro-label"><span class="sw" style="--c:var(--ch4)"></span>Hall çıkış gerilimi</div>
+                        <div class="ro-value"><span class="num" id="kpi-hall-raw">—</span><span class="unit">mV</span></div>
+                        <div class="ro-sub"><span>Sıfır</span><span><b id="kpi-hall-tare">—</b> mV</span></div>
+                    </div>
+                    <div class="readout">
+                        <div class="ro-label"><span class="sw" style="--c:var(--ch2)"></span>Piezo gerilimi</div>
+                        <div class="ro-value"><span class="num" id="kpi-piezo-v">—</span><span class="unit">V</span></div>
+                        <div class="ro-sub"><span>Tepe-tepe</span><span><b id="kpi-piezo-vpp">—</b> V</span></div>
+                    </div>
+                    <div class="readout">
+                        <div class="ro-label"><span class="sw" style="--c:var(--ch3)"></span>Piezo etkin değer</div>
+                        <div class="ro-value"><span class="num" id="kpi-piezo-vrms">—</span><span class="unit">Vrms</span></div>
+                        <div class="ro-sub"><span>Baskın frekans</span><span><b id="kpi-piezo-freq">—</b></span></div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="c8 stack">
+                        <section class="panel plot-panel" aria-label="Manyetik alan grafiği">
+                            <div class="panel-h"><h2>Manyetik alan<span class="sub">Hall · DRV5055Z1</span></h2>
+                                <div class="push">
+                                    <span class="legend-inline"><span><i style="--c:var(--ch1)"></i>B (G)</span></span>
+                                    <div class="seg" role="group" aria-label="Zaman penceresi"><button data-chart-action="window" data-target-chart="hall" data-sec="2">2 s</button><button class="on" data-chart-action="window" data-target-chart="hall" data-sec="5">5 s</button><button data-chart-action="window" data-target-chart="hall" data-sec="15">15 s</button></div>
+                                    <button class="icon-btn" data-chart-action="pause" data-target-chart="hall" aria-label="Manyetik alan grafiğini duraklat" title="Duraklat"><svg class="ic"><use href="#i-pause"/></svg></button>
+                                    <button class="icon-btn" data-chart-action="clear" data-target-chart="hall" aria-label="Manyetik alan grafiğini temizle" title="Temizle"><svg class="ic"><use href="#i-eraser"/></svg></button>
+                                </div>
+                            </div>
+                            <div class="canvas-container"><canvas id="canvas-hall-scope" role="img" aria-label="Manyetik alan zaman grafiği"></canvas></div>
+                        </section>
+                        <section class="panel plot-panel" aria-label="Piezo gerilim grafiği">
+                            <div class="panel-h"><h2>Piezoelektrik gerilim<span class="sub">NI USB-6009 · AI0</span></h2>
+                                <div class="push">
+                                    <span class="legend-inline"><span><i style="--c:var(--ch2)"></i>U (V)</span></span>
+                                    <div class="seg" role="group" aria-label="Zaman penceresi"><button data-chart-action="window" data-target-chart="piezo" data-sec="2">2 s</button><button class="on" data-chart-action="window" data-target-chart="piezo" data-sec="5">5 s</button><button data-chart-action="window" data-target-chart="piezo" data-sec="15">15 s</button></div>
+                                    <button class="icon-btn" data-chart-action="pause" data-target-chart="piezo" aria-label="Piezo grafiğini duraklat" title="Duraklat"><svg class="ic"><use href="#i-pause"/></svg></button>
+                                    <button class="icon-btn" data-chart-action="clear" data-target-chart="piezo" aria-label="Piezo grafiğini temizle" title="Temizle"><svg class="ic"><use href="#i-eraser"/></svg></button>
+                                </div>
+                            </div>
+                            <div class="canvas-container"><canvas id="canvas-piezo-scope" role="img" aria-label="Piezo gerilim zaman grafiği"></canvas></div>
+                        </section>
+                    </div>
+                    <div class="c4 stack">
+                        <section class="panel plot-panel" aria-label="Piezo frekans spektrumu">
+                            <div class="panel-h"><h2>Piezo spektrumu<span class="sub">Hann penceresi</span></h2></div>
+                            <div class="canvas-container tall"><canvas id="canvas-spectrum" role="img" aria-label="Piezo FFT spektrumu"></canvas></div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-h"><h2>Kaynak durumu</h2></div>
+                            <div class="ro-stats" style="grid-template-columns:repeat(2,1fr)">
+                                <div>Hall hızı<b id="kpi-hall-sps">—</b></div>
+                                <div>Piezo hızı<b id="kpi-piezo-sps">—</b></div>
+                                <div>Hall aralığı<b id="kpi-hall-minmax">—</b></div>
+                                <div>Piezo kaynağı<b id="piezo-source-badge">—</b></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ OSİLOSKOP -->
+            <section class="page-view" id="view-lab-scope" data-route="osiloskop" aria-labelledby="h-lab-scope">
+                <div class="page-head">
+                    <div><h1 id="h-lab-scope">Osiloskop ve tetik <span class="chip warn" id="lab-review-badge" hidden>İnceleme modu</span></h1><p>Çok kanallı canlı izleme. İmleci grafik üzerinde gezdirerek her kanalın değerini okuyun.</p></div>
+                    <div class="actions">
+                        <div class="field" style="flex-direction:row;align-items:center;gap:8px"><label for="scope-window" style="white-space:nowrap">Zaman penceresi</label><select class="form-control" id="scope-window" style="width:88px"><option value="0.5">0,5 s</option><option value="1">1 s</option><option value="2" selected>2 s</option><option value="5">5 s</option><option value="10">10 s</option></select></div>
+                        <button class="btn" id="scope-pause" aria-pressed="false"><svg class="ic"><use href="#i-pause"/></svg><span>Duraklat</span></button>
+                    </div>
+                </div>
+                <div class="sim-banner" id="lab-sim-banner" role="status" hidden>Sanal donanım: gösterilen veriler sentetiktir, gerçek bir ölçümü temsil etmez.</div>
+                <div class="grid">
+                    <section class="panel plot-panel c8" aria-label="Osiloskop">
+                        <div class="legend" id="scope-legend" role="group" aria-label="Gösterilecek kanallar"></div>
+                        <div class="plot-wrap"><canvas id="scope-canvas" class="plot" height="420" role="img" aria-label="Çok kanallı osiloskop"></canvas><div class="plot-empty" id="scope-empty">Veri bekleniyor…</div></div>
+                        <div class="plot-foot" id="scope-sr" aria-live="polite"></div>
+                    </section>
+                    <section class="panel c4" aria-label="Kanal değerleri">
+                        <div class="panel-h"><h2>Kanal değerleri</h2></div>
+                        <div class="ro-list" id="scope-readouts"><div class="readout"><div class="ro-label">Veri bekleniyor…</div></div></div>
+                    </section>
+
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>Tetik motoru</h2><span class="push"><span class="chip plain" id="trg-state" role="status">Yapılandırılmadı</span></span></div>
+                        <div class="fields" style="grid-template-columns:1fr 1fr">
+                            <div class="field"><label for="trg-channel">Kanal</label><select class="form-control" id="trg-channel"></select></div>
+                            <div class="field"><label for="trg-edge">Kenar / koşul</label><select class="form-control" id="trg-edge"><option value="rising">Yükselen kenar</option><option value="falling">Düşen kenar</option><option value="either">Her iki kenar</option><option value="level_above">Seviye üstü</option><option value="level_below">Seviye altı</option></select></div>
+                        </div>
+                        <div class="fields" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                            <div class="field"><label for="trg-level">Seviye (ham birim)</label><input class="form-control" id="trg-level" type="number" step="any" value="0.5"></div>
+                            <div class="field"><label for="trg-hyst">Histerezis</label><input class="form-control" id="trg-hyst" type="number" step="any" value="0"></div>
+                            <div class="field"><label for="trg-mode">Mod</label><select class="form-control" id="trg-mode"><option value="single">Tek atış</option><option value="normal">Normal</option><option value="auto">Otomatik</option></select></div>
+                        </div>
+                        <div class="fields" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                            <div class="field"><label for="trg-pre">Ön-tetik (s)</label><input class="form-control" id="trg-pre" type="number" step="0.01" min="0" value="0.02"></div>
+                            <div class="field"><label for="trg-post">Son-tetik (s)</label><input class="form-control" id="trg-post" type="number" step="0.01" min="0" value="0.1"></div>
+                            <div class="field"><label for="trg-hold">Bekleme (s)</label><input class="form-control" id="trg-hold" type="number" step="0.05" min="0" value="0.5"></div>
+                        </div>
+                        <div class="actions-row">
+                            <button class="btn primary" id="trg-apply">Uygula ve silahla</button>
+                            <button class="btn" id="trg-arm">Yeniden silahla</button>
+                            <button class="btn ghost" id="trg-disarm">Devre dışı bırak</button>
+                        </div>
+                        <div class="msg" id="trg-msg" aria-live="polite"></div>
+                    </section>
+                    <section class="panel plot-panel c6">
+                        <div class="panel-h"><h2>Yakalanan kayıt</h2><span class="push"><span class="chip plain" id="trg-cap-info">Kayıt yok</span></span></div>
+                        <div class="plot-wrap"><canvas id="trg-canvas" class="plot" height="270" role="img" aria-label="Tetik yakalama grafiği"></canvas><div class="plot-empty" id="trg-empty">Henüz yakalama yok. Tetikleyiciyi silahlayın.</div></div>
+                    </section>
+                    <section class="panel c12">
+                        <div class="panel-h"><h2>Notlar</h2><span class="sub">Zaman damgalı</span></div>
+                        <div class="fields" style="grid-template-columns:minmax(0,1fr) auto"><div class="field"><label for="ann-text">Not</label><input class="form-control" id="ann-text" maxlength="500" placeholder="Örn. mıknatıs yaklaştırıldı"></div><button class="btn" id="ann-add">Not ekle</button></div>
+                        <ul id="ann-list" style="margin-top:12px;font-size:13px;color:var(--text-2);padding-left:18px;font-variant-numeric:tabular-nums"></ul>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ============================================ SPEKTRUM -->
+            <section class="page-view" id="view-lab-spectrum" data-route="spektrum" aria-labelledby="h-spek">
+                <div class="page-head"><div><h1 id="h-spek">Spektrum</h1><p>Süzgeç, FFT, Welch güç spektral yoğunluğu ve istatistikler. Hesaplama sunucuda yapılır.</p></div>
+                    <div class="actions"><label class="check"><input type="checkbox" id="sp-auto"> Otomatik yenile (1,5 s)</label><button class="btn primary" id="sp-run">Analiz et</button></div></div>
+                <section class="panel">
+                    <div class="fields">
+                        <div class="field"><label for="sp-channel">Kanal</label><select class="form-control" id="sp-channel"></select></div>
+                        <div class="field"><label for="sp-window">Pencere (s)</label><select class="form-control" id="sp-window"><option>1</option><option selected>2</option><option>5</option><option>10</option></select></div>
+                        <div class="field"><label for="sp-fftwin">FFT penceresi</label><select class="form-control" id="sp-fftwin"><option value="hann">Hann</option><option value="hamming">Hamming</option><option value="blackman">Blackman</option><option value="boxcar">Dikdörtgen</option></select></div>
+                        <div class="field"><label for="sp-nperseg">Welch segmenti</label><select class="form-control" id="sp-nperseg"><option>256</option><option selected>1024</option><option>2048</option></select></div>
+                        <div class="field"><label for="sp-scale">Genlik ölçeği</label><select class="form-control" id="sp-scale"><option value="lin">Doğrusal</option><option value="db">dB</option></select></div>
+                    </div>
+                    <div class="fields">
+                        <div class="field"><label for="f-type">Süzgeç</label><select class="form-control" id="f-type"><option value="none">Yok</option><option value="fir">FIR</option><option value="iir">IIR</option></select></div>
+                        <div class="field"><label for="f-kind">Tür</label><select class="form-control" id="f-kind"><option value="lowpass">Alçak geçiren</option><option value="highpass">Yüksek geçiren</option><option value="bandpass">Bant geçiren</option><option value="bandstop">Bant durduran</option></select></div>
+                        <div class="field"><label for="f-c1">Kesim 1 (Hz)</label><input class="form-control" id="f-c1" type="number" step="any" value="60"></div>
+                        <div class="field"><label for="f-c2">Kesim 2 (Hz)</label><input class="form-control" id="f-c2" type="number" step="any" value="200"></div>
+                        <div class="field"><label for="f-order">Mertebe</label><input class="form-control" id="f-order" type="number" min="1" value="4"></div>
+                        <div class="field"><label for="f-family">IIR ailesi</label><select class="form-control" id="f-family"><option value="butter">Butterworth</option><option value="cheby1">Chebyshev I</option><option value="bessel">Bessel</option></select></div>
+                    </div>
+                    <div class="msg" id="sp-msg" aria-live="polite"></div>
+                    <div class="kv" id="sp-stats"></div>
+                </section>
+                <div class="grid">
+                    <section class="panel plot-panel c6"><div class="panel-h"><h2>Zaman alanı</h2><span class="sub">ham ve süzülmüş</span></div><div class="plot-wrap"><canvas id="sp-time" class="plot" height="260" role="img" aria-label="Zaman alanı grafiği"></canvas><div class="plot-empty" data-empty>Analiz için “Analiz et” düğmesine basın.</div></div></section>
+                    <section class="panel plot-panel c6"><div class="panel-h"><h2>FFT genlik spektrumu</h2><span class="push"><span class="chip plain" id="sp-dom">—</span></span></div><div class="plot-wrap"><canvas id="sp-fft" class="plot" height="260" role="img" aria-label="FFT spektrumu"></canvas><div class="plot-empty" data-empty>—</div></div></section>
+                    <section class="panel plot-panel c12"><div class="panel-h"><h2>Güç spektral yoğunluğu</h2><span class="sub">Welch yöntemi</span></div><div class="plot-wrap"><canvas id="sp-psd" class="plot" height="260" role="img" aria-label="Güç spektral yoğunluğu"></canvas><div class="plot-empty" data-empty>—</div></div></section>
+                </div>
+            </section>
+
+            <!-- ============================================ SPEKTROGRAM -->
+            <section class="page-view" id="view-lab-sg" data-route="spektrogram" aria-labelledby="h-sg">
+                <div class="page-head"><div><h1 id="h-sg">Spektrogram</h1><p>Kısa süreli Fourier dönüşümü (STFT): frekans içeriğinin zamanla değişimi. Süzgeç ayarı Spektrum ekranından alınır.</p></div>
+                    <div class="actions"><button class="btn primary" id="sg-run">Hesapla</button></div></div>
+                <section class="panel">
+                    <div class="fields">
+                        <div class="field"><label for="sg-channel">Kanal</label><select class="form-control" id="sg-channel"></select></div>
+                        <div class="field"><label for="sg-window">Pencere (s)</label><select class="form-control" id="sg-window"><option>3</option><option selected>5</option><option>10</option><option>20</option></select></div>
+                        <div class="field"><label for="sg-nperseg">Segment (örnek)</label><select class="form-control" id="sg-nperseg"><option>128</option><option selected>256</option><option>512</option></select></div>
+                        <div class="field"><label for="sg-cmap">Renk haritası</label><select class="form-control" id="sg-cmap"><option value="inferno">Inferno</option><option value="viridis">Viridis</option></select></div>
+                        <div class="field"><label for="sg-range">Dinamik aralık</label><select class="form-control" id="sg-range"><option value="60">60 dB</option><option value="80" selected>80 dB</option><option value="100">100 dB</option></select></div>
+                    </div>
+                    <div class="msg" id="sg-msg" aria-live="polite"></div>
+                </section>
+                <section class="panel plot-panel" style="margin-top:16px"><div class="panel-h"><h2>Zaman–frekans haritası</h2><span class="push"><span class="chip plain" id="sg-info">—</span></span></div>
+                    <div class="plot-wrap"><canvas id="sp-sg" class="plot" height="420" role="img" aria-label="Spektrogram"></canvas><div class="plot-empty" data-empty>“Hesapla” düğmesiyle oluşturun.</div></div></section>
+            </section>
+
+            <!-- ============================================ FÜZYON -->
+            <section class="page-view" id="view-lab-fusion" data-route="fuzyon" aria-labelledby="h-fu">
+                <div class="page-head"><div><h1 id="h-fu">Sensör füzyonu</h1><p>Hall ve piezo kanallarını ortak zaman ekseninde karşılaştırın: korelasyon, gecikme, koherans ve olay çakışması.</p></div>
+                    <div class="actions"><button class="btn primary" id="fu-run">Analiz et</button></div></div>
+                <section class="panel">
+                    <div class="fields">
+                        <div class="field"><label for="fu-a">Kanal A</label><select class="form-control" id="fu-a"></select></div>
+                        <div class="field"><label for="fu-b">Kanal B</label><select class="form-control" id="fu-b"></select></div>
+                        <div class="field"><label for="fu-win">Pencere (s)</label><input class="form-control" id="fu-win" type="number" min="2" max="60" value="10"></div>
+                        <div class="field"><label for="fu-fs">Ortak hız (Hz)</label><input class="form-control" id="fu-fs" type="number" min="50" value="1000"></div>
+                        <div class="field"><label for="fu-tol">Çakışma toleransı (s)</label><input class="form-control" id="fu-tol" type="number" step="0.005" value="0.05"></div>
+                    </div>
+                    <div class="msg" id="fu-msg" aria-live="polite"></div>
+                    <div class="kv" id="fu-stats"></div>
+                </section>
+                <div class="grid">
+                    <section class="panel plot-panel c12"><div class="panel-h"><h2>Ortak zaman ekseni ve olay işaretleri</h2></div><div class="plot-wrap"><canvas id="fu-trace" class="plot" height="300" role="img" aria-label="A ve B kanalı ve olaylar"></canvas><div class="plot-empty" data-empty>Analiz için “Analiz et” düğmesine basın.</div></div></section>
+                    <section class="panel plot-panel c6"><div class="panel-h"><h2>Çapraz korelasyon</h2><span class="sub">zarf</span></div><div class="plot-wrap"><canvas id="fu-xc" class="plot" height="240" role="img" aria-label="Çapraz korelasyon"></canvas><div class="plot-empty" data-empty>—</div></div></section>
+                    <section class="panel plot-panel c6"><div class="panel-h"><h2>Koherans</h2></div><div class="plot-wrap"><canvas id="fu-coh" class="plot" height="240" role="img" aria-label="Koherans"></canvas><div class="plot-empty" data-empty>—</div></div></section>
+                    <section class="panel c12">
+                        <div class="panel-h"><h2>Maxwell kuvveti (B²) yorumu</h2></div>
+                        <div class="note"><span><strong>Maxwell karesel kuvvet hipotezi:</strong> elektromanyetik aktüatörlerde çekme kuvveti akı yoğunluğunun karesiyle orantılıdır: <code>F ∝ B²</code>. 50 Hz şebeke akısı, mekanik piezo kanalında 100 Hz titreşim üretir. Piezo spektrumunda 1f bileşeni dengesizliğe, 2f bileşeni manyetik çekmeye işaret edebilir. Bu bir hipotezdir; korelasyon nedensellik kanıtlamaz.</span></div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ============================================ KALİBRASYON STÜDYOSU -->
+            <section class="page-view" id="view-lab-cal" data-route="kalibrasyon" aria-labelledby="h-cal">
+                <div class="page-head"><div><h1 id="h-cal">Kalibrasyon stüdyosu</h1><p>Referans noktaları toplayın, polinom uydurun, artıkları ve belirsizliği inceleyin, katsayıları sensör başına kaydedin.</p></div>
+                    <div class="actions"><button class="btn primary" id="cal-fit">Uydur</button><button class="btn" id="cal-save">Kaydet</button><button class="btn" id="cal-assign">Kanala ata</button><a class="btn" id="cal-report" href="#" target="_blank" rel="noopener" aria-disabled="true">Rapor</a></div></div>
+                <div class="sim-banner" id="cal-sim-note" hidden>Sanal Helmholtz referansı: sanal Hall kanalının DC alanı bilinen değere ayarlanır. Bu bir donanım kalibrasyonu değildir.</div>
+                <div class="grid">
+                    <div class="c4 stack">
+                        <section class="panel">
+                            <div class="panel-h"><h2>Sensör</h2></div>
+                            <div class="fields" style="grid-template-columns:1fr 1fr">
+                                <div class="field"><label for="cal-id">Kimlik</label><input class="form-control" id="cal-id" value="hall_demo" maxlength="40" aria-describedby="cal-id-hint"><small id="cal-id-hint">Harf, rakam, _ ve -</small></div>
+                                <div class="field"><label for="cal-name">Ad</label><input class="form-control" id="cal-name" value="Hall DRV5055Z1 (sanal)"></div>
+                                <div class="field" style="grid-column:span 2"><label for="cal-channel">Kanal</label><select class="form-control" id="cal-channel"></select></div>
+                                <div class="field"><label for="cal-uin">Ham birim</label><input class="form-control" id="cal-uin" value="V"></div>
+                                <div class="field"><label for="cal-uout">Fiziksel birim</label><input class="form-control" id="cal-uout" value="mT"></div>
+                                <div class="field"><label for="cal-deg">Polinom derecesi</label><select class="form-control" id="cal-deg"><option value="1">1 (ofset + kazanç)</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>
+                                <div class="field"><label for="cal-uref">Referans belirsizliği</label><input class="form-control" id="cal-uref" type="number" step="any" min="0" value="0"></div>
+                            </div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-h"><h2>Nokta toplama</h2></div>
+                            <div class="fields" style="grid-template-columns:1fr 1fr">
+                                <div class="field"><label for="cal-ref">Referans değer</label><input class="form-control" id="cal-ref" type="number" step="any" value="5"></div>
+                                <div class="field"><label for="cal-sec">Ortalama süresi (s)</label><input class="form-control" id="cal-sec" type="number" step="0.5" min="0.2" value="1"></div>
+                            </div>
+                            <div class="actions-row"><button class="btn primary" id="cal-capture">Noktayı yakala</button><button class="btn" id="cal-virtual">Sanal alanı ayarla ve yakala</button></div>
+                            <div class="fields" style="grid-template-columns:1fr 1fr auto;margin-top:16px">
+                                <div class="field"><label for="cal-mx">Elle: ham x</label><input class="form-control" id="cal-mx" type="number" step="any"></div>
+                                <div class="field"><label for="cal-my">Elle: referans y</label><input class="form-control" id="cal-my" type="number" step="any"></div>
+                                <button class="btn" id="cal-addmanual">Ekle</button>
+                            </div>
+                            <div class="msg" id="cal-msg" aria-live="polite"></div>
+                        </section>
+                    </div>
+                    <div class="c8 stack">
+                        <section class="panel plot-panel">
+                            <div class="panel-h"><h2>Uyum eğrisi</h2><span class="push"><span class="chip plain" id="cal-r2chip">R² —</span></span></div>
+                            <div class="plot-wrap"><canvas id="cal-fitplot" class="plot" height="280" role="img" aria-label="Kalibrasyon eğrisi"></canvas><div class="plot-empty" data-empty>En az 2 nokta ekleyip “Uydur” düğmesine basın.</div></div>
+                            <div class="plot-wrap" style="margin-top:8px"><canvas id="cal-resplot" class="plot" height="150" role="img" aria-label="Artık grafiği"></canvas><div class="plot-empty" data-empty>Artıklar</div></div>
+                        </section>
+                    </div>
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>Katsayılar</h2></div>
+                        <div class="tbl-wrap"><table class="data-table" aria-label="Katsayı tablosu"><thead><tr><th>Terim</th><th class="n">Katsayı</th><th class="n">Std. hata</th><th>Birim</th></tr></thead><tbody id="cal-coefs"><tr><td colspan="4" class="empty-row">Uydurma yapılmadı.</td></tr></tbody></table></div>
+                        <div class="eq" id="cal-eq"></div>
+                        <div class="kv" id="cal-metrics"></div>
+                    </section>
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>Kalibrasyon noktaları</h2><span class="push"><button class="btn small ghost" id="cal-clear">Tabloyu temizle</button></span></div>
+                        <div class="tbl-wrap"><table class="data-table" aria-label="Kalibrasyon noktaları"><thead><tr><th>#</th><th class="n">x (ham)</th><th class="n">y (referans)</th><th class="n">Model</th><th class="n">Artık</th><th></th></tr></thead><tbody id="cal-points"><tr><td colspan="6" class="empty-row">Henüz nokta yok.</td></tr></tbody></table></div>
+                    </section>
+                    <section class="panel c12"><div class="panel-h"><h2>Kayıtlı kalibrasyonlar</h2></div><div class="tbl-wrap"><table class="data-table" aria-label="Kayıtlı kalibrasyonlar"><thead><tr><th>Sensör</th><th>Ad</th><th>Birim</th><th class="n">Derece</th><th class="n">R²</th><th>Tarih</th><th>Rapor</th></tr></thead><tbody id="cal-saved"></tbody></table></div></section>
+                </div>
+            </section>
+
+            <!-- ============================================ HELMHOLTZ -->
+            <section class="page-view" id="view-helmholtz" data-route="helmholtz" aria-labelledby="h-helm">
+                <div class="page-head"><div><h1 id="h-helm">Helmholtz bobini</h1><p>Teorik alan <code>B = (4/5)<sup>3/2</sup> · μ₀ · N · I / R</code>, μ₀ = 4π × 10⁻⁷ T·m/A. Hall çıkışını bilinen alanla eşleştirin.</p></div></div>
+                <div class="grid">
+                    <section class="panel c4">
+                        <div class="panel-h"><h2>Bobin ve nokta</h2></div>
+                        <form id="form-add-calib-point">
+                            <div class="fields" style="grid-template-columns:1fr 1fr">
+                                <div class="field"><label for="helm-radius">Bobin yarıçapı R (mm)</label><input type="number" class="form-control" id="helm-radius" value="100.0" step="1.0"></div>
+                                <div class="field"><label for="helm-turns">Sarım sayısı N</label><input type="number" class="form-control" id="helm-turns" value="200" step="1"></div>
+                                <div class="field"><label for="calib-current">Akım I (A)</label><input type="number" class="form-control" id="calib-current" value="2.78" step="0.01" required></div>
+                                <div class="field"><label for="calib-voltage">Hall gerilimi (mV)</label><input type="number" class="form-control" id="calib-voltage" value="2750.0" step="0.1" required></div>
+                                <div class="field" style="grid-column:span 2"><label for="calib-label">Etiket</label><input type="text" class="form-control" id="calib-label" value="Nokta 1"></div>
+                            </div>
+                            <div class="actions-row"><button type="submit" class="btn primary">Nokta ekle</button><button type="button" class="btn" id="btn-calc-fit">Doğrusal uyum hesapla</button></div>
+                        </form>
+                    </section>
+                    <div class="c8 stack">
+                        <section class="panel">
+                            <div class="panel-h"><h2>Uyum sonucu</h2><span class="sub">V = S · B + V₀</span></div>
+                            <div class="readouts" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+                                <div class="readout"><div class="ro-label">Duyarlılık</div><div class="ro-value"><span class="num" id="fit-sens-mt">—</span></div></div>
+                                <div class="readout"><div class="ro-label">Duyarlılık (gauss)</div><div class="ro-value"><span class="num" id="fit-sens-g">—</span></div></div>
+                                <div class="readout"><div class="ro-label">Sıfır ofseti</div><div class="ro-value"><span class="num" id="fit-vzero">—</span></div></div>
+                                <div class="readout"><div class="ro-label">Doğrusallık R²</div><div class="ro-value"><span class="num" id="fit-r2">—</span></div></div>
+                            </div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-h"><h2>Kalibrasyon noktaları</h2></div>
+                            <div class="tbl-wrap"><table class="data-table"><thead><tr><th>Etiket</th><th class="n">Akım (A)</th><th class="n">Teorik B (mT)</th><th class="n">Teorik B (G)</th><th class="n">Gerilim (mV)</th></tr></thead><tbody id="calib-table-body"><tr class="empty-row"><td colspan="5">Henüz nokta eklenmedi.</td></tr></tbody></table></div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ DONANIM -->
+            <section class="page-view" id="view-lab-hw" data-route="donanim" aria-labelledby="h-hw">
+                <div class="page-head"><div><h1 id="h-hw">Donanım yöneticisi</h1><p>Sanal donanım varsayılandır ve her zaman çalışır. Gerçek cihaz bağlanamazsa nedeni burada gösterilir; sanal akış etkilenmez.</p></div>
+                    <div class="actions"><button class="btn" onclick="openModal('modal-connect-esp32')">ESP32 Hall bağla</button><button class="btn" onclick="openModal('modal-connect-ni')">NI USB-6009 bağla</button><button class="btn" id="hw-refresh"><svg class="ic"><use href="#i-refresh"/></svg>Yenile</button></div></div>
+                <div class="note warn">Gerçek cihaz sürücüleri bu makinede fiziksel donanımla doğrulanmamıştır.</div>
+                <div class="grid" id="hw-cards"></div>
+                <div class="grid">
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>Sürücü ve seri portlar</h2></div>
+                        <div id="ni-driver-banner" class="note warn">NI-DAQmx sürücü durumu denetleniyor…</div>
+                        <div class="msg mono" id="ni-diagnostics-text"></div>
+                        <div class="section-label" style="margin-top:12px">Algılanan seri portlar (ESP32)</div>
+                        <div class="tbl-wrap"><table class="data-table"><thead><tr><th>Aygıt</th><th>Açıklama</th><th>Donanım kimliği</th></tr></thead><tbody id="table-serial-ports"></tbody></table></div>
+                        <div class="actions-row"><button class="btn small" id="btn-sim-toggle">Eski simülatörü kapat</button><span class="msg" style="margin:0" id="sim-state-note"></span></div>
+                    </section>
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>ESP32 ham seri veri izleme</h2></div>
+                        <div class="ro-stats" style="grid-template-columns:repeat(3,1fr)">
+                            <div>Bağlı port<b id="diag-esp-port">—</b></div><div>Baud<b id="diag-esp-baud">—</b></div><div>Okunan bayt<b id="diag-esp-bytes">0</b></div>
+                            <div>Çözülen paket<b id="diag-esp-packets">0</b></div><div>Hatalı paket<b id="diag-esp-corrupt">0</b></div><div>Anlık hız<b id="diag-esp-sps">0 SPS</b></div>
+                        </div>
+                        <div class="section-label" style="margin-top:16px">Son gelen ham satır</div>
+                        <div class="rawline" id="diag-esp-rawline">Veri bekleniyor…</div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ============================================ SENSÖR BİLGİLERİ -->
+            <section class="page-view" id="view-sensorler" data-route="sensorler" aria-labelledby="h-sens">
+                <div class="page-head"><div><h1 id="h-sens">Sensör bilgileri</h1><p>Hall ve piezoelektrik ölçüm zincirlerinin teknik özeti ve kısıtları.</p></div></div>
+                <div class="grid">
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>Hall etkisi kanalı</h2><span class="sub">Texas Instruments DRV5055Z1</span></div>
+                        <div class="note warn"><span><strong>Bant genişliği kısıtı (fc ≈ 9,70 Hz).</strong> Şemadaki RC süzgeç (R20 = 820 Ω, R21 = 820 Ω, C20 = 10 µF) nedeniyle kanal yalnızca DC ve 9,7 Hz altındaki alanları tam genlikte ölçer. 50 Hz şebeke akısı sönümlenir; AC alanları piezo ile birlikte incelemek için C20 değeri 220 nF (fc ≈ 440 Hz) yapılmalıdır.</span></div>
+                        <div class="note"><span><strong>Sıcaklık davranışı.</strong> Z1 varyantının duyarlılık sıcaklık katsayısı 0 %/°C’dir. Sıfır alan gerilimi (2,50 V) sıcaklıkla hafifçe kayar; bu ofset araç çubuğundaki Sıfırla düğmesiyle giderilir.</span></div>
+                        <div class="tbl-wrap"><table class="data-table wrap"><tbody>
+                            <tr><td>Besleme</td><td class="n">5,0 V (+5VA)</td></tr>
+                            <tr><td>Duyarlılık</td><td class="n">100 mV/mT (10 mV/G)</td></tr>
+                            <tr><td>Hedef aralık</td><td class="n">±50 G (±5 mT)</td></tr>
+                            <tr><td>Durgun çıkış (Vq)</td><td class="n">2,50 V (Vcc/2)</td></tr>
+                            <tr><td>ADC</td><td class="n">ADS1115, PGA ±1,024 V, I²C 0x48</td></tr>
+                            <tr><td>Çözünürlük, hız</td><td class="n">31,25 µV/LSB, en çok 860 SPS</td></tr>
+                            <tr><td>Analog RC süzgeç</td><td class="n">fc ≈ 9,70 Hz</td></tr>
+                        </tbody></table></div>
+                    </section>
+                    <section class="panel c6">
+                        <div class="panel-h"><h2>Piezoelektrik kanalı</h2><span class="sub">NI USB-6009 DAQ</span></div>
+                        <div class="note alarm"><span><strong>Sinyal koşullandırma uyarısı.</strong> Piezo seramikler darbe veya rezonansta ±30 V üzeri gerilim sivrilikleri üretebilir. USB-6009 girişleri ±10 V aralığındadır; sensör çift yönlü hızlı kırpma diyotları ve uygun giriş tamponu olmadan doğrudan klemenslere bağlanmamalıdır. Kalibre yük hücresi veya şarj yükselticisi olmadan kuvvet ya da ivme hesaplanamaz; ham birim volttur.</span></div>
+                        <div class="tbl-wrap"><table class="data-table wrap"><tbody>
+                            <tr><td>Cihaz</td><td class="n">National Instruments NI USB-6009</td></tr>
+                            <tr><td>Diferansiyel AI0</td><td class="n">Pin 2 (AI0+), Pin 3 (AI0−)</td></tr>
+                            <tr><td>Toprak</td><td class="n">Pin 1 veya Pin 4 (GND)</td></tr>
+                            <tr><td>Giriş aralığı</td><td class="n">±10,0 V</td></tr>
+                            <tr><td>Örnekleme hızı</td><td class="n">1000 – 10 000 Hz</td></tr>
+                            <tr><td>Sürücü</td><td class="n">NI-DAQmx</td></tr>
+                        </tbody></table></div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ============================================ DENEYLER VE KAYITLAR -->
+            <section class="page-view" id="view-lab-sessions" data-route="deneyler" aria-labelledby="h-ex">
+                <div class="page-head"><div><h1 id="h-ex">Deneyler ve kayıtlar</h1><p>Edinim tamponundaki veriyi deney olarak saklayın, incelemede açın, dışa aktarın. CSV oturum kayıtları aşağıda listelenir.</p></div></div>
+                <div class="grid">
+                    <section class="panel c6"><div class="panel-h"><h2>Deney kaydet</h2></div>
+                        <div class="fields" style="grid-template-columns:1fr 120px"><div class="field"><label for="ex-name">Ad</label><input class="form-control" id="ex-name" placeholder="deney_01"></div>
+                            <div class="field"><label for="ex-win">Son (s)</label><input class="form-control" id="ex-win" type="number" min="1" value="30"></div></div>
+                        <div class="field" style="margin-top:12px"><label for="ex-notes">Notlar</label><textarea class="form-control" id="ex-notes" rows="2"></textarea></div>
+                        <div class="actions-row"><button class="btn primary" id="ex-save">Deneyi kaydet</button><button class="btn" id="ex-leave">Canlı moda dön</button></div>
+                        <div class="msg" id="ex-msg" aria-live="polite"></div></section>
+                    <section class="panel c6"><div class="panel-h"><h2>Dışa aktarım</h2></div>
+                        <div class="fields" style="grid-template-columns:1fr 1fr"><div class="field"><label for="xp-fs">Ortak hız (Hz)</label><input class="form-control" id="xp-fs" type="number" value="500"></div>
+                            <div class="field"><label for="xp-win">Son (s)</label><input class="form-control" id="xp-win" type="number" value="10"></div></div>
+                        <div class="actions-row"><a class="btn" data-fmt="csv" href="#">CSV</a><a class="btn" data-fmt="xlsx" href="#">Excel (.xlsx)</a><a class="btn" data-fmt="hdf5" href="#">HDF5</a></div>
+                        <div class="msg" id="xp-msg" aria-live="polite"></div></section>
+                    <section class="panel c12"><div class="panel-h"><h2>Kayıtlı deneyler</h2></div><div class="tbl-wrap"><table class="data-table" aria-label="Kayıtlı deneyler"><thead><tr><th>Kimlik</th><th>Ad</th><th>Tarih</th><th class="n">Kanal</th><th>Sanal</th><th></th></tr></thead><tbody id="ex-list"><tr><td colspan="6" class="empty-row">Yükleniyor…</td></tr></tbody></table></div></section>
+                    <section class="panel c12"><div class="panel-h"><h2>CSV oturum kayıtları</h2><span class="sub">data/measurements/ altında hall_data.csv ve piezo_data.csv</span></div>
+                        <div class="tbl-wrap"><table class="data-table"><thead><tr><th>Oturum</th><th>Başlangıç</th><th class="n">Süre</th><th class="n">Hall örnek</th><th class="n">Piezo örnek</th></tr></thead><tbody id="table-sessions-body"></tbody></table></div></section>
+                </div>
+            </section>
+
+            <!-- ============================================ GÜNLÜKLER -->
+            <section class="page-view" id="view-logs" data-route="gunlukler" aria-labelledby="h-log">
+                <div class="page-head"><div><h1 id="h-log">Günlükler</h1><p>Sunucunun son 100 günlük satırı.</p></div></div>
+                <div class="log-terminal" id="system-log-terminal" tabindex="0">Günlükler yükleniyor…</div>
+            </section>
+
+            <!-- ============================================ AYARLAR -->
+            <section class="page-view" id="view-settings" data-route="ayarlar" aria-labelledby="h-set">
+                <div class="page-head"><div><h1 id="h-set">Ayarlar</h1><p>Sistem ve sensör parametreleri.</p></div></div>
+                <section class="panel" style="max-width:720px">
+                    <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+                        <div class="field"><label for="setting-supply-mode">DRV5055Z1 besleme modu</label>
+                            <select class="form-control" id="setting-supply-mode"><option value="5.0" selected>5,0 V (+5VA nominal, 100 mV/mT)</option><option value="3.3">3,3 V (ESP32 doğrudan, 60 mV/mT)</option></select></div>
+                        <div class="field"><label for="setting-baud">Varsayılan baud (ESP32)</label>
+                            <select class="form-control" id="setting-baud"><option value="115200" selected>115200</option><option value="460800">460800</option><option value="921600">921600</option></select></div>
+                        <div class="field"><label for="setting-fps">Canlı akış yenileme</label><input class="form-control" id="setting-fps" value="Yaklaşık 30 kare/s (tamponlu)" disabled></div>
+                    </div>
+                    <div class="msg" id="setting-msg" aria-live="polite"></div>
+                </section>
+            </section>
+
+            <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================== kipler -->
+    <div class="modal-overlay" id="modal-connect-esp32" role="dialog" aria-modal="true" aria-labelledby="mt-esp">
+        <div class="modal-window">
+            <div class="modal-header"><div class="modal-title" id="mt-esp">ESP32 Hall sensör bağlantısı</div><button class="icon-btn modal-close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+            <form id="form-connect-esp32">
+                <div class="modal-body">
+                    <div class="field"><label for="esp32-port-select">Seri port</label><select class="form-control" id="esp32-port-select" required><option value="">Port aranıyor…</option></select></div>
+                    <div class="field"><label for="esp32-baud-select">Baud</label><select class="form-control" id="esp32-baud-select"><option value="115200" selected>115200 (standart)</option><option value="460800">460800</option><option value="921600">921600</option><option value="57600">57600</option><option value="9600">9600</option></select></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn modal-close">Vazgeç</button><button type="submit" class="btn primary">Bağlan</button></div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-connect-ni" role="dialog" aria-modal="true" aria-labelledby="mt-ni">
+        <div class="modal-window">
+            <div class="modal-header"><div class="modal-title" id="mt-ni">NI USB-6009 piezo kanalı</div><button class="icon-btn modal-close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+            <form id="form-connect-ni">
+                <div class="modal-body">
+                    <div class="note">NI-DAQmx sürücüsü kurulu olmalıdır. USB-6009 bir seri port değildir.</div>
+                    <div class="fields" style="grid-template-columns:1fr 1fr">
+                        <div class="field"><label for="ni-device-input">Cihaz adı</label><input type="text" class="form-control" id="ni-device-input" value="Dev1" required></div>
+                        <div class="field"><label for="ni-channel-input">Analog giriş kanalı</label><input type="text" class="form-control" id="ni-channel-input" value="ai0" required></div>
+                        <div class="field"><label for="ni-terminal-select">Terminal yapılandırması</label><select class="form-control" id="ni-terminal-select"><option value="Differential" selected>Diferansiyel</option><option value="RSE">Referanslı tek uçlu (RSE)</option></select></div>
+                        <div class="field"><label for="ni-range-select">Gerilim aralığı</label><select class="form-control" id="ni-range-select"><option value="10.0" selected>±10,0 V</option><option value="5.0">±5,0 V</option><option value="2.5">±2,5 V</option><option value="1.0">±1,0 V</option></select></div>
+                        <div class="field" style="grid-column:span 2"><label for="ni-rate-select">Örnekleme hızı</label><select class="form-control" id="ni-rate-select"><option value="1000" selected>1000 Hz (önerilen)</option><option value="500">500 Hz</option><option value="2000">2000 Hz</option><option value="5000">5000 Hz</option><option value="10000">10 000 Hz</option></select></div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn modal-close">Vazgeç</button><button type="submit" class="btn primary">Yapılandır ve bağlan</button></div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-record" role="dialog" aria-modal="true" aria-labelledby="mt-rec">
+        <div class="modal-window">
+            <div class="modal-header"><div class="modal-title" id="mt-rec">Yeni ölçüm kaydı</div><button class="icon-btn modal-close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+            <form id="form-start-recording">
+                <div class="modal-body">
+                    <div class="field"><label for="rec-session-name">Oturum adı</label><input type="text" class="form-control" id="rec-session-name" placeholder="Örn. motor_test_01"></div>
+                    <div class="field"><label for="rec-session-notes">Notlar</label><textarea class="form-control" id="rec-session-notes" rows="3" placeholder="Ölçüm koşulları, bobin akımı, sensör konumu…"></textarea></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn modal-close">Vazgeç</button><button type="submit" class="btn primary">Kaydı başlat</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/connection.js"></script>
+    <script src="/js/charts.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/labcore.js"></script>
+    <script src="/js/lab.js"></script>
+    <script src="/js/sources.js"></script>
+    <script src="/js/suite_dashboard.js"></script>
+    <script src="/js/suite.js"></script>
+    <script src="/js/scope.js"></script>
+    <script src="/js/instruments.js"></script>
+    <script src="/js/hwcode.js"></script>
+</body>
+</html>

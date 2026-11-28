@@ -1,0 +1,112 @@
+/* GOK SensorScope — osiloskop, multimetre, FFT, datalogger, donanım & kodlar (grafit siyahı) */
+
+/* ---------------------------------------------------------------- kenar çubuğu: gelişmiş */
+.nav-adv { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.nav-adv > summary { list-style: none; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: var(--r); cursor: pointer; color: var(--text-3); font-size: 13px; }
+.nav-adv > summary::-webkit-details-marker { display: none; }
+.nav-adv > summary:hover { background: var(--surface-3); color: var(--text); }
+.nav-adv > summary .nc-count { margin-left: auto; }
+.nav-adv[open] > summary { color: var(--text); }
+.nav-adv .nav-search { margin-top: 6px; }
+
+/* ---------------------------------------------------------------- osiloskop */
+.scope-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .scope-layout { grid-template-columns: 1fr; } }
+.scope-screen { background: #050506; border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px;
+  box-shadow: inset 0 0 0 1px #000, 0 0 0 4px var(--surface-2), 0 10px 30px rgba(0,0,0,.45); }
+.scope-screen canvas { width: 100%; display: block; border-radius: 4px; cursor: crosshair; touch-action: none; }
+.scope-cur { min-height: 20px; margin: 8px 2px 0; font-size: 12px; color: var(--text-2); }
+.scope-meas { display: grid; gap: 6px; margin-top: 6px; }
+.sm-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: var(--r); overflow: hidden; }
+.sm-row > div { background: var(--surface); padding: 6px 10px; min-width: 0; }
+.sm-row span { display: block; font-size: 11px; color: var(--text-3); white-space: nowrap; }
+.sm-row b { display: block; font: 500 13px var(--font-mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-ch { font: 700 13px var(--font-mono); color: var(--c); }
+.sm-ch small { display: block; font: 400 11px var(--font-sans); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-empty { color: var(--text-3); font-size: 13px; padding: 8px 2px; }
+
+.scope-panel { background: linear-gradient(180deg, #1d1d20, #161618); border: 1px solid var(--line-strong); border-radius: 8px; padding: 12px; display: grid; gap: 10px; position: sticky; top: calc(var(--topbar-h) + var(--toolbar-h) + 8px); max-height: calc(100vh - var(--topbar-h) - var(--toolbar-h) - 24px); overflow-y: auto; }
+.sp-row { display: grid; gap: 6px; }
+.sp-run { grid-template-columns: 1.2fr 1fr 1fr; }
+.sp-big, .sp-btn { height: 38px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface-3); color: var(--text); font: 700 12px var(--font-mono); letter-spacing: .6px; cursor: pointer; transition: filter var(--ease), background var(--ease); }
+.sp-btn:hover, .sp-big:hover { filter: brightness(1.15); }
+.sp-big.run { background: #1d4d2c; border-color: var(--ok); color: #b9f3c9; box-shadow: 0 0 12px rgba(93,185,122,.25); }
+.sp-big.stop { background: #4d1d1d; border-color: var(--alarm); color: #ffc9c5; box-shadow: 0 0 12px rgba(239,91,82,.25); }
+.sp-btn.acc { border-color: var(--accent); color: var(--accent); }
+.sp-group { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px 10px; display: grid; gap: 8px; background: rgba(0,0,0,.18); min-width: 0; }
+.sp-group legend { padding: 0 6px; font: 600 11px var(--font-sans); color: var(--text-3); text-transform: uppercase; letter-spacing: .6px; }
+.sp-group label { display: grid; gap: 3px; font-size: 11px; color: var(--text-3); min-width: 0; }
+.sp-group select, .sp-group input[type=number] { height: 30px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--text); padding: 0 8px; font: 12px var(--font-mono); min-width: 0; width: 100%; }
+.sp-group input[type=range] { accent-color: var(--warn); }
+.sp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sp-seg { display: flex; border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; }
+.sp-seg button { flex: 1; height: 28px; background: transparent; border: 0; color: var(--text-3); font: 600 11px var(--font-mono); cursor: pointer; }
+.sp-seg button + button { border-left: 1px solid var(--line-strong); }
+.sp-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.sp-ch { border-left: 3px solid var(--c); }
+.sp-ch legend { color: var(--c); }
+.sp-on { display: inline-flex !important; grid-auto-flow: column; align-items: center; gap: 6px; font: 700 12px var(--font-mono) !important; color: var(--c) !important; cursor: pointer; }
+.sp-on input, .sp-chk input { accent-color: var(--c, var(--accent)); }
+.sp-chk { display: flex !important; align-items: center; gap: 6px; font-size: 12px !important; color: var(--text-2) !important; cursor: pointer; }
+
+/* ---------------------------------------------------------------- boş durum */
+.inst-empty { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 24px; border: 1px dashed var(--line-strong); border-radius: 8px; background: var(--surface); }
+.inst-empty > .ic { width: 30px; height: 30px; color: var(--warn); }
+.inst-empty > div { flex: 1; min-width: 240px; } .inst-empty p { color: var(--text-2); font-size: 13px; margin-top: 2px; }
+
+/* ---------------------------------------------------------------- multimetre */
+.mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.mm-card { background: linear-gradient(180deg, #1b1b1e, #141416); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.mm-top { display: flex; align-items: center; gap: 8px; }
+.mm-name { flex: 1; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mm-mode { height: 26px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--text-2); font-size: 11px; padding: 0 6px; }
+.mm-val { margin: 10px 0 6px; display: flex; align-items: baseline; gap: 6px; }
+.mm-val b { font-size: 40px; font-weight: 500; line-height: 1; color: var(--c); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 35%, transparent); letter-spacing: -1px; }
+.mm-val small { font-size: 15px; color: var(--text-2); }
+.mm-spark { width: 100%; height: 40px; display: block; }
+.mm-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--text-3); margin-top: 6px; }
+.mm-stats b { color: var(--text-2); font-weight: 500; }
+.mm-sens { flex-basis: 100%; }
+
+/* ---------------------------------------------------------------- FFT */
+.fft-bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 16px; }
+.fft-bar label { display: grid; gap: 4px; font-size: 12px; color: var(--text-2); }
+.fft-bar label.check { display: inline-flex; align-items: center; height: 32px; }
+.fft-bar select { min-width: 150px; }
+.fft-cv { width: 100%; display: block; border-radius: var(--r); cursor: crosshair; }
+#view-fft .panel, #view-kayit .panel, #view-donanim-kod .panel { margin-bottom: 16px; }
+
+/* ---------------------------------------------------------------- datalogger */
+.log-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .log-grid { grid-template-columns: 1fr; } }
+.log-chs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 12px; margin: 12px 0; max-height: 180px; overflow-y: auto; }
+.row-act { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- donanım & kodlar */
+.hw-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; background: radial-gradient(120% 140% at 100% 0%, rgba(76,195,217,.10), transparent 55%), linear-gradient(180deg, #1c1c1f, #151517); }
+@media (max-width: 1000px) { .hw-hero { grid-template-columns: 1fr; } }
+.hw-kicker { font: 600 11px var(--font-mono); color: var(--accent); letter-spacing: .6px; text-transform: uppercase; }
+.hw-hero h2 { font-size: 26px; margin: 6px 0 8px; letter-spacing: -.3px; }
+.hw-hero p { color: var(--text-2); font-size: 14px; line-height: 1.6; max-width: 60ch; }
+.hw-stats { display: flex; flex-wrap: wrap; gap: 22px; margin: 16px 0 6px; }
+.hw-stats div { display: flex; flex-direction: column; } .hw-stats b { font-size: 22px; font-weight: 500; } .hw-stats span { font-size: 12px; color: var(--text-3); }
+.hw-hero-img img { width: 100%; border-radius: 8px; display: block; background: #fff; }
+.hw-ph { aspect-ratio: 16/10; border: 1px dashed var(--line-strong); border-radius: 8px; display: grid; place-items: center; color: var(--text-3); font-size: 13px; }
+.hw-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.hw-gal figure { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.hw-gal img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; }
+.hw-gal figcaption { font-size: 12px; color: var(--text-2); padding: 8px 10px; }
+.fw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fw-tabs button { display: grid; text-align: left; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; }
+.fw-tabs button small { font-size: 11px; color: var(--text-3); font-weight: 400; }
+.fw-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.fw-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.fw-head > div:first-child { flex: 1; min-width: 260px; }
+.fw-readme summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.fw-file { margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fw-file-h { display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.fw-file-h .mono { flex: 1; font-size: 12px; }
+.code-pre { margin: 0; padding: 12px 14px; background: #0b0b0c; color: #d6d8db; font: 12px/1.55 var(--font-mono); overflow: auto; max-height: 520px; tab-size: 4; white-space: pre; }
+.code-pre.small { max-height: none; font-size: 12px; border-radius: 6px; }
+.tk-k { color: #ff9f5a; } .tk-s { color: #7bd88f; } .tk-n { color: #f5c542; } .tk-c { color: #7d8590; font-style: italic; }
+.tk-p { color: #c792ea; }
